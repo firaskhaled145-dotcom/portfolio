@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firas Abu Khaled</title>
-<meta name="theme-color" content="%BG-LIGHT%" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="%BG-DARK%" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="%BG%">
 <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
@@ -29,7 +28,7 @@
   h.classList.add('js');
   try {
     var t = localStorage.getItem('theme');
-    if (t === 'light' || t === 'dark') h.dataset.theme = t;
+    if (t === 'dark') h.dataset.theme = t;
     if (localStorage.getItem('lang') === 'en') {
       h.classList.add('pending');
       setTimeout(function () { h.classList.remove('pending'); }, 1500);

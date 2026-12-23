@@ -9,14 +9,7 @@
   --ink: #0E1311; --muted: #4A554F; --accent: #2A6B4A; --plate: #D3DAD5;
   --plate-line: #0E1311; --night: #0E1311;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0E1311; --panel: #171E1A; --sunk: #131916; --line: #33403A;
-    --ink: #EEF2EF; --muted: #A6B3AB; --accent: #8CCBA6; --plate: #1D2621;
-    --plate-line: #7D8B83; --night: #171E1A;
-  }
-}
+/* Dunkles Design: nur nach Klick auf den Umschalter. Standard ist hell. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0E1311; --panel: #171E1A; --sunk: #131916; --line: #33403A;

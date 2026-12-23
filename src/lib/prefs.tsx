@@ -34,23 +34,22 @@ export function PrefsProvider({ page, children }: { page: PageId; children: Reac
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-/** Hell/Dunkel. Nur der Kopfbereich braucht den Zustand, alle Farben folgen per CSS. */
+/** Hell ist Standard, dunkel nur nach Auswahl. Nur der Kopfbereich braucht den Zustand, alle Farben folgen per CSS. */
 export function useTheme() {
   const [dark, setDark] = useState(false);
+  /* Farbe der Browserleiste an den Seitenhintergrund angleichen. */
+  const paintBar = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
   useEffect(() => {
-    const sys = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => { const own = document.documentElement.dataset.theme; setDark(own ? own === 'dark' : sys.matches); };
-    sync();
-    sys.addEventListener('change', sync);
-    return () => sys.removeEventListener('change', sync);
+    if (document.documentElement.dataset.theme !== 'dark') return;
+    setDark(true);
+    paintBar();
   }, []);
   const toggle = () => {
-    const next = dark ? 'light' : 'dark', root = document.documentElement;
-    root.dataset.theme = next;
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
     write('theme', next);
     setDark(!dark);
-    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = bg; });
+    paintBar();
   };
   return [dark, toggle] as const;
 }

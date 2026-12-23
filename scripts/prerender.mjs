@@ -13,7 +13,7 @@ const tags = [
   `<link rel="stylesheet" href="./${asset('', '.css')}">`,
   `<script src="./${entry.file}" defer></script>`,
 ].join('\n');
-const [bgLight, bgDark] = [...fs.readFileSync('src/palette.css', 'utf8').matchAll(/--bg: (#\w+)/g)].map((m) => m[1]);
+const [, bg] = fs.readFileSync('src/palette.css', 'utf8').match(/--bg: (#\w+)/);
 const head = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const pages = [];
@@ -22,7 +22,7 @@ for (const [file, page] of [['index', 'home'], ['impressum', 'imprint'], ['daten
   const html = fs.readFileSync(`${file}.html`, 'utf8')
     .replace(/<script type="module"[^>]*><\/script>/, tags)
     .replace(/<title>.*?<\/title>/, `<title>${head(title)}</title>\n<meta name="description" content="${head(description)}">`)
-    .replace('%BG-LIGHT%', bgLight).replace('%BG-DARK%', bgDark)
+    .replace('%BG%', bg)
     .replace('<!--app-->', () => render(page));
   pages.push([file, html]);
 }
