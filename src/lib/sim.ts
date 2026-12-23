@@ -162,7 +162,9 @@ class Sim {
     this.hist.fill(0);
     this.mark = -1;
     this.place();
-    this.set({ on: true, phase: 'balance', still });
+    /* Unveränderten Zustand nicht melden: sonst rechnet React die Seite beim Start doppelt. */
+    const s = this.snap;
+    if (!s.on || s.phase !== 'balance' || s.still !== still) this.set({ on: true, phase: 'balance', still });
     if (!still) { this.kick(1); return; }
     /* Standbild: ganze Reaktion auf einen Stoß, Ball bei größter Auslenkung. */
     this.running = false;

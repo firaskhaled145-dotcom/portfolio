@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { sim } from '../lib/sim';
 import { usePrefs } from '../lib/prefs';
+import { setText, useFrames } from '../lib/useFrames';
 import { cx } from '../components/ui';
 import { formatDeg } from './Stage';
 
@@ -30,27 +31,23 @@ const TALL = {
 function Diagram({ wide, active }: { wide: boolean; active: readonly Block[] }) {
   const { t, lang } = usePrefs();
   const l = t.project.loop, g = wide ? WIDE : TALL, id = wide ? 'w' : 't';
-  const flow = useRef<SVGPathElement>(null);
+  const root = useRef<SVGSVGElement>(null), flow = useRef<SVGPathElement>(null), off = useRef(0);
   const e = useRef<SVGTextElement>(null), u = useRef<SVGTextElement>(null), y = useRef<SVGTextElement>(null);
 
-  useEffect(() => {
-    let off = 0;
-    return sim.onFrame(() => {
-      const { phase } = sim.getSnapshot();
-      const closed = phase === 'balance';
-      if (e.current) e.current.textContent = formatDeg(-sim.phi, lang === 'de');
-      if (y.current) y.current.textContent = formatDeg(sim.phi, lang === 'de');
-      if (u.current) { const v = Math.round(sim.u); u.current.textContent = (v < 0 ? '−' : '+') + Math.abs(v); }
-      if (!flow.current) return;
-      off -= 2.2;
-      flow.current.setAttribute('stroke-dashoffset', off.toFixed(1));
-      flow.current.setAttribute('opacity', sim.active && closed ? '1' : '0');
-    });
-  }, [lang]);
+  useFrames(root, () => {
+    const v = Math.round(sim.u);
+    setText(e.current, formatDeg(-sim.phi, lang === 'de'));
+    setText(y.current, formatDeg(sim.phi, lang === 'de'));
+    setText(u.current, (v < 0 ? '−' : '+') + Math.abs(v));
+    if (!flow.current) return;
+    off.current -= 2.2;
+    flow.current.setAttribute('stroke-dashoffset', off.current.toFixed(1));
+    flow.current.setAttribute('opacity', sim.active && sim.getSnapshot().phase === 'balance' ? '1' : '0');
+  }, lang);
 
   const label: Record<Block, [string, string?]> = { set: [l.set], ctrl: [l.ctrl, l.ctrlSub], amp: [l.amp], motor: [l.motor, l.motorSub], plant: [l.plant], sensor: [l.sensor] };
   return (
-    <svg viewBox={g.view} role="img" aria-label={l.alt} className={cx('w-full', wide ? 'hidden sm:block' : 'mx-auto max-w-[23rem] sm:hidden')}>
+    <svg ref={root} viewBox={g.view} role="img" aria-label={l.alt} className={cx('w-full', wide ? 'hidden sm:block' : 'mx-auto max-w-[23rem] sm:hidden')}>
       <defs><marker id={`head-${id}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="var(--ash)" /></marker></defs>
       <g fill="none" stroke="var(--ash)" strokeWidth="2">{g.edges.map((d) => <path key={d} d={d} markerEnd={`url(#head-${id})`} />)}</g>
       <path ref={flow} d={g.round} fill="none" stroke="var(--glow)" strokeWidth="6" strokeLinecap="round" strokeDasharray="1 27" opacity="0" />

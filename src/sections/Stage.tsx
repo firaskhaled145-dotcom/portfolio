@@ -5,6 +5,7 @@ import * as Slider from '@radix-ui/react-slider';
 import * as Switch from '@radix-ui/react-switch';
 import { DEG, GEO, sim, WINDOW } from '../lib/sim';
 import { usePrefs } from '../lib/prefs';
+import { setText, useFrames } from '../lib/useFrames';
 import { Ball } from '../components/ui';
 
 const RANGE = 15; // Grad
@@ -43,12 +44,13 @@ export function Stage() {
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const go = () => sim.start(mq.matches);
-    go();
+    /* Der erste Stoß wartet, bis die Seite bedienbar ist. */
+    const wait = setTimeout(go, mq.matches ? 0 : 700);
     mq.addEventListener('change', go);
-    return () => mq.removeEventListener('change', go);
+    return () => { clearTimeout(wait); mq.removeEventListener('change', go); };
   }, []);
 
-  useEffect(() => sim.onFrame(() => {
+  useFrames(svg, () => {
     const { phase } = sim.getSnapshot();
     const held = phase === 'balance' || phase === 'free';
     wheel.current?.setAttribute('transform', `rotate(${(sim.wheel * DEG).toFixed(2)})`);
@@ -59,8 +61,8 @@ export function Stage() {
     ray.current?.setAttribute('d', held ? `M${GEO.cx} ${GEO.cy}L${ax.toFixed(2)} ${ay.toFixed(2)}` : '');
     plot.current?.setAttribute('d', plotPath());
     mark.current?.setAttribute('d', sim.mark < 0 ? '' : `M${((sim.mark * 600) / (WINDOW - 1)).toFixed(1)} 0V100`);
-    if (read.current) read.current.textContent = held || phase === 'drop' ? formatDeg(sim.phi, lang === 'de') : '–';
-  }), [lang]);
+    setText(read.current, held || phase === 'drop' ? formatDeg(sim.phi, lang === 'de') : '–');
+  }, lang);
 
   const down = (e: PointerEvent) => {
     const b = svg.current!.getBoundingClientRect();
@@ -70,11 +72,11 @@ export function Stage() {
 
   return (
     <figure className="no-print flex min-h-[40rem] flex-col overflow-hidden bg-signal text-on-signal lg:min-h-0">
-      <div className="is-signal graph relative min-h-[21rem] flex-1">
+      <div className="is-signal graph relative min-h-[21rem] flex-1 contain-content">
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-6 p-5 sm:p-7">
           <p className="text-base font-semibold">
             {t.sim.angle} φ
-            <output ref={read} aria-live="off" className="block font-mono text-[2rem] leading-tight font-medium sm:text-[2.5rem]">+0,0°</output>
+            <output ref={read} aria-live="off" className="block h-[1.25em] w-[6ch] contain-strict font-mono text-[2rem] leading-tight font-medium sm:text-[2.5rem]">+0,0°</output>
           </p>
           <p className="max-w-[8.75rem] text-right text-balance sm:max-w-[13rem] text-[0.9375rem] leading-snug">{t.sim.note}</p>
         </div>
@@ -116,7 +118,7 @@ export function Stage() {
       <div className="is-dark relative z-10 bg-coal px-5 pt-5 pb-5 text-chalk sm:px-7">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 font-mono text-[0.8125rem] leading-none text-ash">
           <div aria-hidden="true" className="flex flex-col justify-between text-right"><span>+15°</span><span>0°</span><span>−15°</span></div>
-          <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label={t.sim.plot} className="h-22 w-full border-l border-ash [&_path]:fill-none [&_path]:[vector-effect:non-scaling-stroke]">
+          <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label={t.sim.plot} className="h-22 w-full contain-strict border-l border-ash [&_path]:fill-none [&_path]:[vector-effect:non-scaling-stroke]">
             <path d="M0 1H600M0 99H600M100 0V100M200 0V100M300 0V100M400 0V100M500 0V100" stroke="var(--seam)" />
             <path d="M0 50H600" stroke="var(--ash)" />
             <path ref={mark} stroke="var(--chalk)" strokeDasharray="4 4" />

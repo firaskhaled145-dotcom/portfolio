@@ -1,6 +1,6 @@
 # Portfolio: Firas Abu Khaled
 
-Website: https://firaskhaled145-dotcom.github.io/
+Website: https://firaskhaled145-dotcom.github.io/portfolio/
 
 Every change on the `main` branch is built and published automatically. This takes a minute or two; the **Actions** tab shows the progress.
 

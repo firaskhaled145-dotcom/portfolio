@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { createContext, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { content, type Content, type Lang, type PageId } from '../content';
 
-interface Prefs { lang: Lang; t: Content; setLang: (l: Lang) => void; dark: boolean; toggleTheme: () => void; page: PageId }
+interface Prefs { lang: Lang; t: Content; setLang: (l: Lang) => void; page: PageId }
 const Ctx = createContext<Prefs | null>(null);
 
 export function usePrefs() {
@@ -15,16 +15,10 @@ const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } ca
 
 export function PrefsProvider({ page, children }: { page: PageId; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('de');
-  const [dark, setDark] = useState(false);
   const t = content[lang];
 
   useLayoutEffect(() => {
-    if (read('lang') === 'en') setLangState('en');
-    const sys = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => { const own = document.documentElement.dataset.theme; setDark(own ? own === 'dark' : sys.matches); };
-    sync();
-    sys.addEventListener('change', sync);
-    return () => sys.removeEventListener('change', sync);
+    if (read('lang') === 'en') startTransition(() => setLangState('en'));
   }, []);
 
   useLayoutEffect(() => {
@@ -35,18 +29,28 @@ export function PrefsProvider({ page, children }: { page: PageId; children: Reac
     if (read('lang') !== 'en' || lang === 'en') document.documentElement.classList.remove('pending');
   }, [lang, page, t]);
 
-  useEffect(() => {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = bg; });
-  }, [dark]);
-
   const setLang = useCallback((l: Lang) => { write('lang', l); setLangState(l); }, []);
-  const toggleTheme = useCallback(() => {
-    const next = !dark;
-    document.documentElement.dataset.theme = next ? 'dark' : 'light';
-    write('theme', next ? 'dark' : 'light');
-    setDark(next);
-  }, [dark]);
+  const value = useMemo(() => ({ lang, t, setLang, page }), [lang, t, setLang, page]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
 
-  return <Ctx.Provider value={{ lang, t, setLang, dark, toggleTheme, page }}>{children}</Ctx.Provider>;
+/** Hell/Dunkel. Nur der Kopfbereich braucht den Zustand, alle Farben folgen per CSS. */
+export function useTheme() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const sys = matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => { const own = document.documentElement.dataset.theme; setDark(own ? own === 'dark' : sys.matches); };
+    sync();
+    sys.addEventListener('change', sync);
+    return () => sys.removeEventListener('change', sync);
+  }, []);
+  const toggle = () => {
+    const next = dark ? 'light' : 'dark', root = document.documentElement;
+    root.dataset.theme = next;
+    write('theme', next);
+    setDark(!dark);
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = bg; });
+  };
+  return [dark, toggle] as const;
 }

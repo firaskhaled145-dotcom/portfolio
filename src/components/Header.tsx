@@ -3,7 +3,7 @@ import { AnimatePresence, useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { site, type Lang } from '../content';
-import { usePrefs } from '../lib/prefs';
+import { usePrefs, useTheme } from '../lib/prefs';
 import { cx, Mark } from './ui';
 
 const ids = ['profil', 'projekt', 'praxis', 'labor', 'kenntnisse', 'ausbildung', 'kontakt'] as const;
@@ -22,7 +22,8 @@ function useActiveSection(on: boolean) {
 }
 
 export function Header() {
-  const { t, lang, setLang, dark, toggleTheme, page } = usePrefs();
+  const { t, lang, setLang, page } = usePrefs();
+  const [dark, toggleTheme] = useTheme();
   const home = page === 'home';
   const active = useActiveSection(home);
   const [open, setOpen] = useState(false);

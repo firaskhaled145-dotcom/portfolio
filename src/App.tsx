@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { domMax, LazyMotion, MotionConfig } from 'motion/react';
 import type { PageId } from './content';
 import { PrefsProvider, usePrefs } from './lib/prefs';
@@ -19,7 +20,8 @@ export function App({ page }: { page: PageId }) {
         <Skip />
         <Header />
         <main id="inhalt" tabIndex={-1}>
-          {page === 'home' ? <><Hero /><Profile /><Project /><Practice /><Lab /><Skills /><Education /><Contact /></> : <Legal />}
+          {/* Jede Suspense-Grenze ist ein eigener Schritt beim Übernehmen der fertigen Seite. */}
+          {page === 'home' ? <><Hero />{[Profile, Project, Practice, Lab, Skills, Education, Contact].map((S, i) => <Suspense key={i}><S /></Suspense>)}</> : <Legal />}
         </main>
         <Footer />
       </MotionConfig></LazyMotion>
