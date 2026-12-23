@@ -1,0 +1,25 @@
+/* Farbpalette „Grün“. Alle Farben der Website stehen nur hier.
+   signal = Akzentfläche, on-signal = Text darauf, glow = Akzent auf dunklem Grund,
+   accent = Akzent für Text und Links, coal/chalk = Dunkel und Hell in den Zeichnungen. */
+:root {
+  color-scheme: light;
+  --signal: #70AD8B; --on-signal: #0E1311; --glow: #70AD8B; --coal: #0E1311;
+  --chalk: #EEF2EF; --ash: #A6B3AB; --seam: #3A4741;
+  --bg: #F3F5F3; --panel: #FFFFFF; --sunk: #E7ECE8; --line: #C6CFC9;
+  --ink: #0E1311; --muted: #4A554F; --accent: #2A6B4A; --plate: #D3DAD5;
+  --plate-line: #0E1311; --night: #0E1311;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E1311; --panel: #171E1A; --sunk: #131916; --line: #33403A;
+    --ink: #EEF2EF; --muted: #A6B3AB; --accent: #8CCBA6; --plate: #1D2621;
+    --plate-line: #7D8B83; --night: #171E1A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1311; --panel: #171E1A; --sunk: #131916; --line: #33403A;
+  --ink: #EEF2EF; --muted: #A6B3AB; --accent: #8CCBA6; --plate: #1D2621;
+  --plate-line: #7D8B83; --night: #171E1A;
+}
