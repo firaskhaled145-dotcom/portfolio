@@ -103,7 +103,8 @@ const de = {
     h: 'Kontakt', lead: 'Schreiben Sie mir eine E-Mail.', copy: 'Adresse kopieren', copied: 'Kopiert', manual: 'Bitte die Adresse markieren und kopieren.',
     facts: [['Region', 'Raum Würzburg'], ['Führerschein', 'Klasse B']],
   },
-  foot: { imprint: 'Impressum', privacy: 'Datenschutz' },
+  // RECHTSSEITEN AUS: foot: { imprint: 'Impressum', privacy: 'Datenschutz' },
+  /* RECHTSSEITEN AUS: Impressum und Datenschutz sind auskommentiert.
   legal: {
     notice: 'Entwurf mit Platzhaltern. Vor der Veröffentlichung alle [TODO]-Angaben ergänzen und rechtlich prüfen lassen.',
     back: 'Zurück zur Startseite', mail: 'E-Mail:',
@@ -126,6 +127,7 @@ const de = {
       ],
     },
   },
+  */
 };
 
 export type Content = typeof de;
@@ -223,7 +225,8 @@ const en: Content = {
     h: 'Contact', lead: 'Send me an email.', copy: 'Copy address', copied: 'Copied', manual: 'Please select and copy the address.',
     facts: [['Region', 'Würzburg area'], ['Driving licence', 'Class B']],
   },
-  foot: { imprint: 'Legal notice', privacy: 'Privacy policy' },
+  // RECHTSSEITEN AUS: foot: { imprint: 'Legal notice', privacy: 'Privacy policy' },
+  /* RECHTSSEITEN AUS: Impressum und Datenschutz sind auskommentiert.
   legal: {
     notice: 'Draft with placeholders. Complete all [TODO] entries and have them checked legally before publishing.',
     back: 'Back to the home page', mail: 'Email:',
@@ -246,6 +249,7 @@ const en: Content = {
       ],
     },
   },
+  */
 };
 
 export const content = { de, en };

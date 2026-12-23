@@ -175,6 +175,7 @@ export function Contact() {
   );
 }
 
+/* RECHTSSEITEN AUS
 export function Legal() {
   const { t, page } = usePrefs();
   const d = page === 'imprint' ? t.legal.imprint : t.legal.privacy;
@@ -203,3 +204,4 @@ function LegalText({ x }: { x: string }) {
   if (x === '@mail') return <p>{t.legal.mail} <a className="text-accent underline underline-offset-4 hover:text-ink" href={`mailto:${site.mail}`}>{site.mail}</a></p>;
   return <p>{x.split(/(\[TODO: [^\]]+\]|https:\S+)/).map((s, i) => (s.startsWith('https:') ? <a key={i} href={s} className="break-words text-accent underline underline-offset-4 hover:text-ink">{s}</a> : s.startsWith('[TODO:') ? <mark key={i} className="bg-signal/30 text-ink outline-1 outline-offset-1 outline-dashed outline-muted">{s}</mark> : s))}</p>;
 }
+*/

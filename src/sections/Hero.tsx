@@ -7,7 +7,7 @@ import { Stage } from './Stage';
 function Photo() {
   const { t } = usePrefs();
   const box = 'aspect-4/5 h-40 flex-none sm:h-50 lg:h-[clamp(8rem,22svh,12.5rem)]';
-  if (site.photo) return <img src={site.photo} width={320} height={400} alt={t.hero.photoAlt} className={`${box} object-cover`} />;
+  if (site.photo) return <img src={site.photo} width={320} height={400} alt={t.hero.photoAlt} className={`${box} w-auto object-cover`} />;
   return (
     <div className={`${box} no-print relative overflow-hidden bg-signal`}>
       <svg aria-hidden="true" viewBox="0 0 160 200" className="size-full"><g transform="translate(80 206)"><Ball r={92} /></g></svg>

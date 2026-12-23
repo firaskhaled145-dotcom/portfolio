@@ -10,8 +10,10 @@ Every change on the `main` branch is built and published automatically. This tak
 | --- | --- |
 | CV | Upload `Lebenslauf.pdf` to `public/`. The download buttons then appear by themselves. |
 | Photo | Upload `foto.jpg` (portrait, 4:5, for example 800 × 1000 px) to `public/img/`. |
-| Texts, Impressum, Datenschutz | `src/content/index.ts`, German first, English below |
+| Texts | `src/content/index.ts`, German first, English below |
 | Colours | `src/palette.css` |
+
+**Impressum and Datenschutz** are switched off. To bring them back, search the project for `RECHTSSEITEN AUS` and remove the comments there (`src/content/index.ts`, `src/sections/Rest.tsx`, `src/App.tsx`, `src/components/Header.tsx`, `scripts/prerender.mjs`).
 
 This repository is public. Check the CV for address, phone number and date of birth before uploading it: deleted files stay visible in the history.
 

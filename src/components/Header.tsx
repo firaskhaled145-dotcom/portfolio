@@ -95,15 +95,17 @@ export function Header() {
 }
 
 export function Footer() {
-  const { t } = usePrefs();
+  // RECHTSSEITEN AUS: const { t } = usePrefs();
   return (
     <footer className="no-print is-dark bg-coal text-chalk">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-base">
         <span className="text-ash">© 2026 {site.name}</span>
+        {/* RECHTSSEITEN AUS
         <nav aria-label={t.ui.legal} className="flex gap-7">
           <a className="flex min-h-11 items-center underline underline-offset-4 hover:text-glow" href="impressum.html">{t.foot.imprint}</a>
           <a className="flex min-h-11 items-center underline underline-offset-4 hover:text-glow" href="datenschutz.html">{t.foot.privacy}</a>
         </nav>
+        */}
       </div>
     </footer>
   );

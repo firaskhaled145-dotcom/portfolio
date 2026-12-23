@@ -17,7 +17,7 @@ const [, bg] = fs.readFileSync('src/palette.css', 'utf8').match(/--bg: (#\w+)/);
 const head = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const pages = [];
-for (const [file, page] of [['index', 'home'], ['impressum', 'imprint'], ['datenschutz', 'privacy']]) {
+for (const [file, page] of [['index', 'home'] /* RECHTSSEITEN AUS: , ['impressum', 'imprint'], ['datenschutz', 'privacy'] */]) {
   const [title, description] = content.de.meta[page];
   const html = fs.readFileSync(`${file}.html`, 'utf8')
     .replace(/<script type="module"[^>]*><\/script>/, tags)
@@ -35,5 +35,5 @@ for (const [file, html] of pages) {
 }
 fs.rmSync('dist/.vite', { recursive: true });
 fs.rmSync('.ssr', { recursive: true });
-console.log('dist/: index.html, impressum.html, datenschutz.html');
+console.log('dist/: ' + pages.map(([file]) => file + '.html').join(', '));
 if (todos.size) console.log(`Suchmaschinen gesperrt (noindex), noch ${todos.size} Platzhalter:\n  ${[...todos].join('\n  ')}`);
