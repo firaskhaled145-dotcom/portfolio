@@ -24,7 +24,7 @@ const de = {
   cta: { contact: 'Kontakt aufnehmen', cv: 'Lebenslauf herunterladen' },
   hero: {
     fields: 'Automatisierung, Regelungstechnik und eingebettete Systeme',
-    degree: 'B.Eng. Elektro- und Informationstechnik',
+    degree: 'B.Eng. Elektro- und Informations\u00ADtechnik',
     photoAlt: 'Porträtfoto von Firas Abu Khaled', photoTodo: '[TODO: Foto]',
   },
   sim: {
